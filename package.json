@@ -1,0 +1,11 @@
+{
+  "name": "openidea-parquet-view-build",
+  "private": true,
+  "type": "module",
+  "description": "Build dependencies for the Parquet Viewer web view (the generated bundle is checked in under web/).",
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "hyparquet": "1.33.2",
+    "hyparquet-compressors": "1.1.3"
+  }
+}
