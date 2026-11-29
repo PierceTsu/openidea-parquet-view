@@ -7,7 +7,7 @@ categories = ["tools"]
 engines.openidea = "^1.16"
 license = "MIT"
 homepage = "https://github.com/PierceTsu/openidea-parquet-view"
-change_notes = "Initial release: table preview, schema, metadata and a tool window."
+change-notes = "Initial release: table preview, schema, metadata and a tool window."
 
 # No capabilities needed: the page reads bytes from the editor the IDE opened for it.
 
