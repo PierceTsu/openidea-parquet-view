@@ -1,13 +1,13 @@
 id = "piercetsu.parquet-view"
 name = "Parquet Viewer"
-version = "0.1.0"
+version = "0.1.1"
 description = "Preview Parquet files in a table with schema, statistics and file metadata."
 authors = ["Patrick Tsu"]
 categories = ["tools"]
 engines.openidea = "^1.16"
 license = "MIT"
 homepage = "https://github.com/PierceTsu/openidea-parquet-view"
-change-notes = "Initial release: table preview, schema, metadata and a tool window."
+change-notes = "Render columns regardless of the Parquet schema root name (Spark's spark_schema, root, ...), keeping its children as top-level columns."
 
 # No capabilities needed: the page reads bytes from the editor the IDE opened for it.
 

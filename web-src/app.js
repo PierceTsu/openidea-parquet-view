@@ -116,15 +116,18 @@ async function openFileFromDialog() {
 
 function flattenSchema(tree) {
   const out = []
-  const walk = (node, depth) => {
-    if (node.element?.name === 'schema' && node.children?.length) {
-      node.children.forEach((child) => walk(child, depth))
+  // The outermost node is the file's schema root, whatever the producer named it
+  // ("schema", Spark's "spark_schema", "root", ...): skip it structurally and keep
+  // its children at depth 0. Nested groups stay top-level columns at depth 0.
+  const walk = (node, depth, isRoot) => {
+    if (isRoot && node.children?.length) {
+      node.children.forEach((child) => walk(child, depth, false))
       return
     }
     out.push({ element: node.element, path: node.path?.join('.') || node.element?.name || '', depth })
-    node.children?.forEach((child) => walk(child, depth + 1))
+    node.children?.forEach((child) => walk(child, depth + 1, false))
   }
-  walk(tree, 0)
+  walk(tree, 0, true)
   return out
 }
 
